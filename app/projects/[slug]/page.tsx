@@ -1,9 +1,11 @@
+
 import Link from "next/link";
 
 const projects = {
-  "python-hand-tracking": {
+  python: {
     title: "Python Hand Tracking System",
     category: "Computer Vision",
+    code: "PROJECT_01",
     description:
       "A real-time hand tracking and gesture recognition system built using Python, OpenCV, and MediaPipe. Review the repository for the implemented functionality and setup requirements.",
     tags: ["Python", "OpenCV", "MediaPipe"],
@@ -13,22 +15,23 @@ const projects = {
     status: "In Development",
     features: [
       "Python-based computer vision project",
-      "Uses OpenCV and MediaPipe according to the project description",
-      "Intended for camera-based hand tracking",
+      "Uses OpenCV and MediaPipe",
+      "Designed for camera-based hand tracking",
     ],
     requirements: [
       "Python installed on your computer",
       "A compatible webcam, if required by the code",
-      "The dependencies listed in the repository",
+      "Dependencies listed in the repository",
     ],
     instructions:
-      "Open the repository and read its README and dependency files. Install the listed packages and run the documented entry-point script. This project may require a local Python environment and camera access, so a static website host alone will not make it runnable in the browser.",
+      "Open the repository and read its README and dependency files. Install the listed packages and run the documented entry-point script. This project may require a local Python environment and camera access.",
   },
-  "media-vault-app": {
+  vault: {
     title: "Media Vault Web App",
     category: "Web Application",
+    code: "PROJECT_02",
     description:
-      "A media storage and organization web application using the technologies described in the portfolio. Check the repository for the current implemented features and installation steps.",
+      "A media storage and organization web application using HTML, CSS, JavaScript, PHP, and MySQL.",
     tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
     image: "/projects/vault.png",
     githubUrl: "https://github.com/jvhluces/Vault-website",
@@ -36,22 +39,23 @@ const projects = {
     status: "In Development",
     features: [
       "Web-based media interface",
-      "Media organization project",
-      "PHP and MySQL listed in the portfolio technology stack",
+      "Media organization application",
+      "PHP and MySQL technology stack",
     ],
     requirements: [
-      "A PHP-compatible local server, such as XAMPP, if the project uses PHP",
+      "PHP-compatible local server such as XAMPP, if required",
       "MySQL, if required by the project",
-      "The database setup instructions and configuration from the repository",
+      "Database setup files from the repository",
     ],
     instructions:
-      "Open the repository and follow its README. If the project uses PHP and MySQL, place it in your local server directory, configure the database using the actual project SQL/configuration files, and then open it through your local server URL.",
+      "Open the repository and follow its README. If the project uses PHP and MySQL, configure the local server and database using the actual project files.",
   },
-  "event-management-system": {
+  "event-management": {
     title: "Event Management System",
     category: "Web Application",
+    code: "PROJECT_03",
     description:
-      "An event management platform built with the technologies listed in the portfolio. Review the source repository for the current features, database schema, and setup instructions.",
+      "An event management platform designed to organize events, manage participants, and handle event-related activities.",
     tags: ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Bootstrap"],
     image: "/projects/event-management.png",
     githubUrl: "https://github.com/jvhluces/event_management_system",
@@ -59,16 +63,17 @@ const projects = {
     status: "In Development",
     features: [
       "Event management interface",
-      "PHP and MySQL listed in the portfolio technology stack",
-      "Bootstrap listed among the project technologies",
+      "Participant and registration management",
+      "PHP and MySQL database integration",
+      "Bootstrap-based interface",
     ],
     requirements: [
-      "A PHP-compatible local server, such as XAMPP, if the project uses PHP",
-      "MySQL, if required by the project",
-      "The database setup instructions and configuration from the repository",
+      "PHP-compatible local server such as XAMPP",
+      "MySQL database",
+      "Database setup files from the repository",
     ],
     instructions:
-      "Open the repository and read its README. If it uses PHP and MySQL, configure the local server and database based on the actual files in the repository, then access the application using the local server URL.",
+      "Open the repository and read its README. Configure the local server and database based on the actual files in the repository, then access the application using your local server URL.",
   },
 };
 
@@ -88,19 +93,13 @@ export default async function ProjectDetailsPage({
 
   if (!project) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#0F0F0F] px-6 text-[#F5F0E6]">
-        <div className="max-w-lg text-center">
-          <p className="text-sm uppercase tracking-[0.25em] text-[#F5F0E6]">
-            Project not found
-          </p>
-          <h1 className="mt-3 text-3xl font-bold">
-            We couldn&apos;t find that project.
-          </h1>
-          <Link
-            href="/#projects"
-            className="mt-6 inline-flex rounded-full bg-[#F5F0E6] px-6 py-3 font-bold text-[#0F0F0F] transition hover:bg-[#E8DFD0]"
-          >
-            Back to Projects
+      <main className="project-page">
+        <div className="container project-not-found hud">
+          <span className="mono-tag">SYSTEM / 404</span>
+          <h1>Project not found.</h1>
+          <p>The requested project could not be located.</p>
+          <Link href="/#projects" className="btn btn--primary">
+            ← Back to Projects
           </Link>
         </div>
       </main>
@@ -108,130 +107,186 @@ export default async function ProjectDetailsPage({
   }
 
   return (
-    <main className="min-h-screen bg-[#0F0F0F] text-[#F5F0E6]">
-      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-16">
-        <Link
-          href="/#projects"
-          className="inline-flex items-center gap-2 text-sm text-[#B8B0A0] transition hover:text-[#F5F0E6]"
-        >
-          <span aria-hidden="true">←</span> Back to Portfolio
-        </Link>
+    <main className="project-page">
+      {/* Decorative background */}
+      <div className="project-ambient" aria-hidden="true">
+        <span className="project-ambient__circle" />
+        <span className="project-ambient__line" />
+        <span className="project-ambient__cross">+</span>
+      </div>
 
-        <header className="mt-10 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#F5F0E6] sm:text-sm">
-            Project Details / {project.category}
+      {/* Header navigation */}
+      <header className="project-topbar">
+        <div className="container project-topbar__inner">
+          <Link href="/#projects" className="project-brand">
+            <span className="nav__dot" />
+            JANINE LUCES
+          </Link>
+
+          <span className="mono-tag">PORTFOLIO / PROJECT ARCHIVE</span>
+
+          <Link href="/#projects" className="project-back">
+            ← Back to Portfolio
+          </Link>
+        </div>
+      </header>
+
+      <div className="container project-content">
+        {/* Project heading */}
+        <section className="project-heading">
+          <div className="project-heading__meta">
+            <span className="mono-tag">{project.code}</span>
+            <span className="project-meta-line" />
+            <span className="mono-tag">{project.category}</span>
+          </div>
+
+          <h1>{project.title}</h1>
+
+          <p className="project-heading__description">
+            {project.description}
           </p>
-          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-            {project.title}
-          </h1>
-          <p className="mt-5 leading-7 text-[#D8D0C0]">{project.description}</p>
-          <div className="mt-6 flex flex-wrap gap-2">
+
+          <div className="project-tags">
             {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-[#1E3554]/40 bg-[#1E3554]/30 px-3 py-1.5 text-xs font-semibold text-[#F5F0E6]"
-              >
+              <span className="tag" key={tag}>
                 {tag}
               </span>
             ))}
           </div>
-          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#F5F0E6]/30 bg-[#F5F0E6]/10 px-3 py-1.5 text-xs font-semibold text-[#F5F0E6]">
-            <span className="h-2 w-2 rounded-full bg-[#F5F0E6]" />
-            {project.status}
-          </div>
-        </header>
 
-        <section className="mt-10 overflow-hidden rounded-3xl border border-[#1E3554] bg-[#1A1A1A]/60 shadow-2xl">
-          <div className="flex items-center gap-2 border-b border-[#1E3554] px-4 py-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#E8DFD0]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#F5F0E6]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#E8DFD0]" />
-            <span className="ml-3 text-xs text-[#888888]">Project Preview</span>
-          </div>
-          <div className="bg-[#0A0A0A] p-3 sm:p-6">
-            <img
-              src={project.image}
-              alt={`${project.title} project preview`}
-              className="max-h-[560px] w-full rounded-2xl object-contain object-center"
-            />
+          <div className="project-status">
+            <span className="project-status__dot" />
+            {project.status}
           </div>
         </section>
 
-        <section className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {/* Main preview */}
+        <section className="project-preview hud">
+          <div className="project-preview__top">
+            <div className="project-preview__lights">
+              <span />
+              <span />
+              <span />
+            </div>
+            <span className="mono-tag">VISUAL_PREVIEW.png</span>
+            <span className="project-preview__index">01 / 01</span>
+          </div>
+
+          <div className="project-preview__image">
+            <img src={project.image} alt={`${project.title} preview`} />
+            <span className="project-preview__corner">
+              PROJECT SCREENSHOT
+            </span>
+          </div>
+        </section>
+
+        {/* Action buttons */}
+        <section className="project-actions">
           <a
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-[#F5F0E6] px-5 py-4 font-bold text-[#0F0F0F] transition hover:bg-[#E8DFD0]"
+            className="btn btn--primary project-action"
           >
-            <span aria-hidden="true">↗</span> View GitHub Repository
+            View GitHub Repository <span>↗</span>
           </a>
+
           {project.liveDemo ? (
             <a
               href={project.liveDemo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl border border-[#F5F0E6]/40 bg-[#F5F0E6]/10 px-5 py-4 font-bold text-[#F5F0E6] transition hover:bg-[#F5F0E6]/20"
+              className="btn project-action"
             >
-              <span aria-hidden="true">▶</span> Open Live Demo
+              Open Live Demo <span>↗</span>
             </a>
           ) : (
-            <div
-              aria-disabled="true"
-              title="Add the deployed project URL to enable this button."
-              className="inline-flex min-h-14 cursor-not-allowed items-center justify-center gap-3 rounded-2xl border border-[#2A2A2A] bg-[#1A1A1A] px-5 py-4 font-semibold text-[#888888]"
-            >
-              <span aria-hidden="true">◷</span> Live Demo Coming Soon
+            <div className="project-demo-disabled">
+              <span>◷</span> LIVE DEMO / COMING SOON
             </div>
           )}
         </section>
 
-        <section className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl border border-[#1E3554] bg-[#1A1A1A]/50 p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5F0E6]">
-              Overview
+        {/* Information panels */}
+        <section className="project-information">
+          <article className="project-panel hud">
+            <div className="project-panel__header">
+              <span className="mono-tag">01 / OVERVIEW</span>
+              <span className="project-panel__symbol">✳</span>
+            </div>
+
+            <h2>Project Highlights</h2>
+            <p className="project-panel__intro">
+              Key aspects and technologies used in this project.
             </p>
-            <h2 className="mt-3 text-2xl font-bold">Project Highlights</h2>
-            <ul className="mt-6 space-y-4">
-              {project.features.map((feature) => (
-                <li key={feature} className="flex gap-3 text-sm text-[#D8D0C0]">
-                  <span className="text-[#F5F0E6]" aria-hidden="true">✓</span>
+
+            <ul className="project-list">
+              {project.features.map((feature, index) => (
+                <li key={feature}>
+                  <span className="project-list__number">
+                    0{index + 1}
+                  </span>
                   <span>{feature}</span>
+                  <span className="project-list__check">✓</span>
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="rounded-3xl border border-[#1E3554] bg-[#1A1A1A]/50 p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5F0E6]">
-              Getting Started
+          </article>
+
+          <article className="project-panel hud">
+            <div className="project-panel__header">
+              <span className="mono-tag">02 / DOCUMENTATION</span>
+              <span className="project-panel__symbol">⌘</span>
+            </div>
+
+            <h2>Getting Started</h2>
+            <p className="project-panel__intro">
+              Requirements and instructions for exploring the project.
             </p>
-            <h2 className="mt-3 text-2xl font-bold">How to Try It</h2>
-            <ul className="mt-6 space-y-3">
+
+            <ul className="project-requirements">
               {project.requirements.map((requirement) => (
-                <li key={requirement} className="flex gap-3 text-sm text-[#D8D0C0]">
-                  <span className="text-[#F5F0E6]" aria-hidden="true">•</span>
-                  <span>{requirement}</span>
+                <li key={requirement}>
+                  <span>+</span>
+                  {requirement}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm leading-7 text-[#B8B0A0]">
+
+            <p className="project-instructions">
               {project.instructions}
             </p>
+
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex text-sm font-semibold text-[#F5F0E6] hover:text-[#E8DFD0] hover:underline"
+              className="project-source-link"
             >
-              Read the source code and setup files →
+              Explore source code and setup files <span>↗</span>
             </a>
-          </div>
+          </article>
         </section>
 
-        <footer className="mt-14 border-t border-[#1E3554] pt-6 text-center text-xs text-[#666666]">
-          © 2026 Janine Luces · Project Portfolio
-        </footer>
+        {/* Bottom navigation */}
+        <section className="project-bottom">
+          <div>
+            <span className="mono-tag">END OF PROJECT FILE</span>
+            <p>Built with curiosity. Developed with purpose.</p>
+          </div>
+
+          <Link href="/#projects" className="btn">
+            ← Explore More Projects
+          </Link>
+        </section>
       </div>
+
+      <footer className="project-footer">
+        <div className="container project-footer__inner">
+          <span>© 2026 JANINE LUCES</span>
+          <span className="mono-tag">DEVELOPER PORTFOLIO / PH</span>
+        </div>
+      </footer>
     </main>
   );
 }

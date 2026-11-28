@@ -1,6 +1,8 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+
 import ContactSection from "@/components/ContactSection";
 import type { ContactLink } from "@/components/ContactSection";
 import CursorMaskPortrait from "@/components/CursorMaskPortrait";
@@ -12,30 +14,26 @@ import SpotlightSection from "@/components/SpotlightSection";
 import type { SiteNavItem } from "@/components/SiteNav";
 
 /* ========================================================================== */
-/*  1. SITE SETTINGS: edit these first                                        */
+/* SITE SETTINGS                                                              */
 /* ========================================================================== */
 
 const NAME = "Janine Luces";
 
-/** CV file inside public/. */
 const CV_URL = "/JANINE_LUCES_CV.pdf";
 
-/**
- * Your real email. It is shown on the page, copied by the "Copy email" button
- * and used as the recipient of the contact form's email.
- */
-const EMAIL = "your.email@gmail.com";
+const EMAIL = "janineluces49@gmail.com";
 
-/** Your profile links. Project repo links below are built from GITHUB_URL. */
-const GITHUB_URL = "https://github.com/your-username";
-const LINKEDIN_URL = "https://www.linkedin.com/in/your-username";
+const GITHUB_URL = "https://github.com/jvhluces";
 
-/**
- * HERO PORTRAITS: edit them in components/CursorMaskPortrait.tsx
- *   FIRST_PORTRAIT_SRC  = "/profile.png"    (shown on load)
- *   SECOND_PORTRAIT_SRC = "/profile2.png"   (revealed under the cursor)
- * Both images need the same size and the same face/eye position.
- */
+const LINKEDIN_URL =
+  "https://www.linkedin.com/in/janine-luces-494637423/";
+
+// Static year to avoid the Next.js prerendering error caused by new Date().
+const COPYRIGHT_YEAR = 2026;
+
+/* ========================================================================== */
+/* NAVIGATION                                                                 */
+/* ========================================================================== */
 
 const NAV_ITEMS: ReadonlyArray<SiteNavItem> = [
   { label: "Home", href: "#home" },
@@ -52,9 +50,7 @@ const CONTACT_LINKS: ReadonlyArray<ContactLink> = [
 ];
 
 /* ========================================================================== */
-/*  2. HERO TEXT                                                              */
-/*  Shown as: "I’m" (italic serif) + the name lines + role, with a short      */
-/*  intro bottom-left and two small captions bottom-right.                    */
+/* HERO                                                                       */
 /* ========================================================================== */
 
 const HERO_NAME_LINES: ReadonlyArray<string> = ["Janine", "Luces"];
@@ -70,69 +66,59 @@ const HERO_ASIDE: ReadonlyArray<string> = [
 ];
 
 /* ========================================================================== */
-/*  3. ABOUT: story + chapter log                                             */
+/* ABOUT                                                                      */
 /* ========================================================================== */
 
 const ABOUT_STORY: ReadonlyArray<string> = [
-  "I like the moment a messy idea becomes something you can click, run and share. That’s what keeps me building: web apps, small Python tools and the interfaces that connect them.",
-  "I write TypeScript with explicit types because it makes my own code easier to trust, and I keep layouts simple because readable beats clever. When something breaks, I treat it as the next chapter of learning.",
+  "My strength lies in programming fundamentals, logic, and making systems actually work rather than visual design. I started by building strong problem-solving habits in C++ and Python, explored game logic in C# (building a Flappy Bird game), and learned web fundamentals with HTML, CSS, Tailwind, JavaScript, and TypeScript to keep interfaces structured and functional. Today, I'm applying Django, PostgreSQL, MySQL, and external APIs (including YOLOv8 via Roboflow) to connect real data, models, and backend workflows."
 ];
 
 interface Chapter {
-  /** Shown as "Chapter 01". */
   number: string;
   title: string;
-  /** Short subtitle next to the chapter number. */
   tag: string;
   body: string;
-  /** A phrase from `body` that gets the animated highlighter underline. */
   highlight: string;
 }
 
 const CHAPTERS: ReadonlyArray<Chapter> = [
   {
     number: "01",
-    title: "Curiosity",
-    tag: "The spark",
-    body: "It started with taking things apart: how does this page load, why does this script fail, what changes if I edit one line? Building became the way I find out.",
-    highlight: "taking things apart",
+    title: "Strong Roots in Logic, C++, Python & C#",
+    tag: "LOGIC & FUNDAMENTALS",
+    body: "Coding clicked for me early on through core problem-solving in C++ and Python—tracing program flow, breaking down logic, and solving algorithmic challenges step by step. I also explored event-driven logic by building a Flappy Bird game in C#, which taught me how state, collision rules, and loops work together behind the scenes.",
+    highlight: "C++ and Python",
   },
   {
     number: "02",
-    title: "Growth",
-    tag: "Learning by building",
-    body: "Every project became a lesson in typed data flow, cleaner components and layouts that hold up on a small screen. I keep what worked and rewrite what didn’t.",
-    highlight: "keep what worked",
+    title: "Clean Code & Structure with TypeScript & Tailwind",
+    tag: "FUNCTIONAL WEB UI",
+    body: "Visual design isn't my strongest suit, so I focus on the code mechanics that keep a web app reliable and easy to navigate. Using HTML, CSS, JavaScript, TypeScript, and Tailwind CSS, I lean on clear component structure, explicit types, and utility-based layouts so the interface stays organized while the core functionality shines.",
+    highlight: "clear component structure",
   },
   {
     number: "03",
-    title: "Problem-solving",
-    tag: "Small, testable steps",
-    body: "I break messy ideas into small, testable steps, fix the smallest one first and keep iterating until the result feels reliable and pleasant to use.",
-    highlight: "small, testable steps",
+    title: "Databases, Django & Real-World APIs",
+    tag: "FULL-STACK & APIS",
+    body: "I enjoy working where data and real-world features meet—from managing relational data in MySQL (XAMPP) and PostgreSQL to building backend workflows in our ongoing Django + PostgreSQL project. I've also integrated external APIs and managed API keys, including working with YOLOv8 on Roboflow to bring object-detection capabilities into a practical application.",
+    highlight: "YOLOv8 on Roboflow",
   },
 ];
 
 /* ========================================================================== */
-/*  4. PROJECTS                                                               */
-/*  - `slug` must match your app/projects/[slug]/page.tsx data.               */
-/*  - `demoUrl` is optional: leave it out and the "Live demo" link is hidden. */
-/*  - Repo links are built from GITHUB_URL + `repo`.                          */
+/* PROJECTS                                                                   */
 /* ========================================================================== */
 
 interface Project {
   slug: string;
-  /** Small HUD label on the screenshot. */
   code: string;
   title: string;
-  /** One or two lines: what it is and why it matters. */
   summary: string;
   image: string;
   imageAlt: string;
   stack: ReadonlyArray<string>;
-  repo: string;
+  repoUrl: string;
   demoUrl?: string;
-  /** "lg" = the featured card, "md" = companion card. */
   size: "lg" | "md";
 }
 
@@ -140,26 +126,25 @@ const PROJECTS: ReadonlyArray<Project> = [
   {
     slug: "event-management",
     code: "P-01",
-    title: "Event management system",
+    title: "Event Management System",
     summary:
-      "One dashboard for events, guests and schedules, with validated forms so bad data never gets saved.",
+      "A web-based event management platform for organizing events, managing participants, and handling event activities through a centralized system.",
     image: "/projects/event-management.png",
-    imageAlt: "Dashboard of the event management system",
-    stack: ["TypeScript", "Next.js", "SQL"],
-    repo: "event-management",
-    // demoUrl: "https://your-demo-link.vercel.app",
+    imageAlt: "Dashboard of the Event Management System",
+    stack: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
+    repoUrl: "https://github.com/jvhluces/event_system",
     size: "lg",
   },
   {
     slug: "python",
     code: "P-02",
-    title: "Python automation toolkit",
+    title: "Python Automation Toolkit",
     summary:
-      "Command-line scripts that automate repetitive file and data chores and log every step.",
+      "A collection of Python scripts and automation tools designed to simplify repetitive tasks and make everyday workflows more efficient.",
     image: "/projects/python.png",
-    imageAlt: "Python toolkit running in a terminal",
-    stack: ["Python", "CLI", "Automation"],
-    repo: "python-toolkit",
+    imageAlt: "Python automation toolkit",
+    stack: ["Python", "Automation", "Scripting"],
+    repoUrl: "https://github.com/jvhluces/boring",
     size: "md",
   },
   {
@@ -167,17 +152,17 @@ const PROJECTS: ReadonlyArray<Project> = [
     code: "P-03",
     title: "Vault",
     summary:
-      "A focused app for storing and retrieving sensitive notes, with careful input handling.",
+      "A web-based media vault application designed to organize, store, and manage digital content through a clean and accessible interface.",
     image: "/projects/vault.png",
-    imageAlt: "The Vault application interface",
-    stack: ["TypeScript", "React", "Security"],
-    repo: "vault",
+    imageAlt: "Vault application interface",
+    stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    repoUrl: "https://github.com/jvhluces/Vault-website",
     size: "md",
   },
 ];
 
 /* ========================================================================== */
-/*  5. SKILLS                                                                 */
+/* SKILLS                                                                     */
 /* ========================================================================== */
 
 interface SkillGroup {
@@ -192,36 +177,59 @@ const SKILL_GROUPS: ReadonlyArray<SkillGroup> = [
     code: "MOD-01",
     title: "Frontend & TypeScript",
     note: "Interfaces that are typed, responsive and easy to read.",
-    skills: ["TypeScript", "React", "Next.js", "HTML & CSS", "Responsive layout"],
+    skills: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "HTML & CSS",
+      "Responsive layout",
+    ],
   },
   {
     code: "MOD-02",
     title: "Backend & Scripting",
     note: "Logic and automation that do the repetitive work reliably.",
-    skills: ["Python", "Node.js", "REST APIs", "SQL", "Automation scripts"],
+    skills: [
+      "Python",
+      "Node.js",
+      "REST APIs",
+      "SQL",
+      "Automation scripts",
+    ],
   },
   {
     code: "MOD-03",
     title: "Tools & Platforms",
     note: "How I build, version, ship and debug.",
-    skills: ["Git & GitHub", "VS Code", "Vercel", "Figma", "Command line"],
+    skills: [
+      "Git & GitHub",
+      "VS Code",
+      "Vercel",
+      "Figma",
+      "Command line",
+    ],
   },
 ];
 
 /* ========================================================================== */
-/*  Layout helpers (you rarely need to touch these)                           */
+/* LAYOUT HELPERS                                                             */
 /* ========================================================================== */
 
 interface SectionProps {
   id: string;
-  /** Small mono label above the title, e.g. "Section 02 / About". */
   tag: string;
   title: string;
   intro: string;
   children: ReactNode;
 }
 
-function Section({ id, tag, title, intro, children }: SectionProps) {
+function Section({
+  id,
+  tag,
+  title,
+  intro,
+  children,
+}: SectionProps) {
   return (
     <SpotlightSection
       id={id}
@@ -233,10 +241,13 @@ function Section({ id, tag, title, intro, children }: SectionProps) {
         <Reveal variant="wipe">
           <header className="section__head">
             <p className="section__tag mono-tag">{tag}</p>
-            <h2 id={`${id}-title`} className="section__title">{title}</h2>
+            <h2 id={`${id}-title`} className="section__title">
+              {title}
+            </h2>
             <p className="section__intro">{intro}</p>
           </header>
         </Reveal>
+
         {children}
       </div>
     </SpotlightSection>
@@ -248,10 +259,11 @@ interface HighlightedProps {
   phrase: string;
 }
 
-/** Wraps `phrase` inside `text` with an animated highlighter underline. */
 function Highlighted({ text, phrase }: HighlightedProps) {
   const index = text.indexOf(phrase);
+
   if (index === -1) return <>{text}</>;
+
   return (
     <>
       {text.slice(0, index)}
@@ -264,16 +276,19 @@ function Highlighted({ text, phrase }: HighlightedProps) {
 const CARD_REVEAL: RevealVariant = "scale";
 
 /* ========================================================================== */
-/*  PAGE                                                                      */
+/* PAGE                                                                       */
 /* ========================================================================== */
 
 export default function HomePage() {
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+
       <ScrollEffects />
 
-      {/* Ambient HUD accents that drift gently as you scroll */}
+      {/* Ambient HUD accents */}
       <div className="ambient" aria-hidden="true">
         <span className="ambient__item ambient__line ambient__line--a" />
         <span className="ambient__item ambient__line ambient__line--b" />
@@ -284,14 +299,20 @@ export default function HomePage() {
       <SiteNav brand={NAME} items={NAV_ITEMS} cvUrl={CV_URL} />
 
       <main id="main">
-        {/* ---------------------------- HOME / HERO ---------------------------- */}
-        <SpotlightSection id="home" tone="hero" className="hero" labelledBy="hero-title">
+        {/* ============================== HERO ============================== */}
+
+        <SpotlightSection
+          id="home"
+          tone="hero"
+          className="hero"
+          labelledBy="hero-title"
+        >
           <div className="container hero__grid">
-            {/* Left: name, role, intro, actions */}
             <div className="hero__copy">
               <div className="hero__title-block">
                 <h1 id="hero-title" className="hero__title">
                   <span className="hero__im">I’m</span>
+
                   {HERO_NAME_LINES.map((line, index) => (
                     <span
                       key={line}
@@ -302,13 +323,18 @@ export default function HomePage() {
                     </span>
                   ))}
                 </h1>
+
                 <p className="hero__role">{HERO_ROLE}</p>
               </div>
 
               <div className="hero__intro">
                 <p className="hero__lead">{HERO_LEAD}</p>
+
                 <div className="hero__actions">
-                  <a className="btn btn--primary" href="#projects">View Projects</a>
+                  <a className="btn btn--primary" href="#projects">
+                    View Projects
+                  </a>
+
                   <a
                     className="btn"
                     href={CV_URL}
@@ -317,17 +343,20 @@ export default function HomePage() {
                   >
                     Open CV
                   </a>
-                  <a className="btn btn--link" href="#contact">Contact me</a>
+
+                  <a className="btn btn--link" href="#contact">
+                    Contact me
+                  </a>
                 </div>
               </div>
             </div>
 
-            {/* Centre-right: frameless portrait with the cursor mask reveal */}
+            {/* Cursor mask portrait */}
             <div className="hero__portrait">
               <CursorMaskPortrait />
             </div>
 
-            {/* Bottom-right captions */}
+            {/* Hero captions */}
             <div className="hero__aside">
               {HERO_ASIDE.map((line) => (
                 <p key={line}>{line}</p>
@@ -336,12 +365,13 @@ export default function HomePage() {
           </div>
         </SpotlightSection>
 
-        {/* ------------------------------- ABOUT ------------------------------- */}
+        {/* ============================== ABOUT ============================= */}
+
         <Section
           id="about"
           tag="Section 02 / About"
-          title="The developer story"
-          intro="Three chapters that shaped how I build."
+          title="Builder Story"
+          intro="Logic-first builder: turning problem-solving fundamentals into working systems."
         >
           <div className="about">
             <Reveal variant="left" className="about__story">
@@ -360,12 +390,22 @@ export default function HomePage() {
                 >
                   <article className="hud chapter">
                     <div className="chapter__meta">
-                      <span className="mono-tag">Chapter {chapter.number}</span>
-                      <span className="chapter__tag mono-tag">{chapter.tag}</span>
+                      <span className="mono-tag">
+                        Chapter {chapter.number}
+                      </span>
+
+                      <span className="chapter__tag mono-tag">
+                        {chapter.tag}
+                      </span>
                     </div>
+
                     <h3>{chapter.title}</h3>
+
                     <p>
-                      <Highlighted text={chapter.body} phrase={chapter.highlight} />
+                      <Highlighted
+                        text={chapter.body}
+                        phrase={chapter.highlight}
+                      />
                     </p>
                   </article>
                 </Reveal>
@@ -374,12 +414,13 @@ export default function HomePage() {
           </div>
         </Section>
 
-        {/* ------------------------------ PROJECTS ----------------------------- */}
+        {/* ============================= PROJECTS =========================== */}
+
         <Section
           id="projects"
           tag="Section 03 / Projects"
           title="Selected builds"
-          intro="Three things I’ve built. Open one for the full story, or go straight to the demo or code."
+          intro="Three things I’ve built. Explore each project, visit its GitHub repository, or check out a live demo."
         >
           <div className="bento">
             {PROJECTS.map((project, index) => (
@@ -398,37 +439,57 @@ export default function HomePage() {
                       sizes="(max-width: 1024px) 92vw, (max-width: 1240px) 55vw, 640px"
                       className="card__img"
                     />
-                    <span className="card__code mono-tag">{project.code}</span>
+
+                    <span className="card__code mono-tag">
+                      {project.code}
+                    </span>
                   </div>
 
                   <div className="card__body">
                     <h3 className="card__title">
-                      <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+                      <Link href={`/projects/${project.slug}`}>
+                        {project.title}
+                      </Link>
                     </h3>
-                    <p className="card__summary">{project.summary}</p>
 
-                    <ul className="tags" aria-label={`Tech stack for ${project.title}`}>
+                    <p className="card__summary">
+                      {project.summary}
+                    </p>
+
+                    <ul
+                      className="tags"
+                      aria-label={`Tech stack for ${project.title}`}
+                    >
                       {project.stack.map((tag) => (
-                        <li key={tag} className="tag">{tag}</li>
+                        <li key={tag} className="tag">
+                          {tag}
+                        </li>
                       ))}
                     </ul>
 
                     <div className="card__links">
-                      {project.demoUrl ? (
-                        <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                      {project.demoUrl && (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
                           Live demo
                         </a>
-                      ) : null}
+                      )}
+
                       <a
-                        href={`${GITHUB_URL}/${project.repo}`}
+                        href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Source code
+                        Source code ↗
                       </a>
-                      <span className="card__more" aria-hidden="true">
-                        Read case study <span className="card__arrow">→</span>
-                      </span>
+
+                      <Link href={`/projects/${project.slug}`} className="card__more">
+                        Read case study{" "}
+                        <span className="card__arrow">→</span>
+                      </Link>
                     </div>
                   </div>
                 </article>
@@ -437,7 +498,8 @@ export default function HomePage() {
           </div>
         </Section>
 
-        {/* ------------------------------- SKILLS ------------------------------ */}
+        {/* ============================== SKILLS ============================ */}
+
         <Section
           id="skills"
           tag="Section 04 / Skills"
@@ -446,15 +508,27 @@ export default function HomePage() {
         >
           <div className="skills">
             {SKILL_GROUPS.map((group, index) => (
-              <Reveal key={group.code} variant="wipe" delay={index * 140}>
+              <Reveal
+                key={group.code}
+                variant="wipe"
+                delay={index * 140}
+              >
                 <article className="hud skill-group">
                   <span className="scan" aria-hidden="true" />
-                  <span className="skill-group__code mono-tag">{group.code}</span>
+
+                  <span className="skill-group__code mono-tag">
+                    {group.code}
+                  </span>
+
                   <h3>{group.title}</h3>
+
                   <p>{group.note}</p>
+
                   <ul className="chips">
                     {group.skills.map((skill) => (
-                      <li key={skill} className="chip">{skill}</li>
+                      <li key={skill} className="chip">
+                        {skill}
+                      </li>
                     ))}
                   </ul>
                 </article>
@@ -463,7 +537,8 @@ export default function HomePage() {
           </div>
         </Section>
 
-        {/* ------------------------------- CONTACT ----------------------------- */}
+        {/* ============================== CONTACT ========================== */}
+
         <Section
           id="contact"
           tag="Section 05 / Contact"
@@ -471,15 +546,25 @@ export default function HomePage() {
           intro="Have a project, a team or a problem you’re stuck on? Send a note and I’ll reply within a couple of days."
         >
           <Reveal variant="up">
-            <ContactSection email={EMAIL} links={CONTACT_LINKS} />
+            <ContactSection
+              email={EMAIL}
+              links={CONTACT_LINKS}
+            />
           </Reveal>
         </Section>
       </main>
 
+      {/* ============================== FOOTER ============================== */}
+
       <footer className="footer">
         <div className="container footer__inner">
-          <p>© {new Date().getFullYear()} {NAME}. Built with Next.js and TypeScript.</p>
-          <a href="#home" className="footer__top">Back to top ↑</a>
+          <p>
+            © {COPYRIGHT_YEAR} {NAME}. Built with Next.js and TypeScript.
+          </p>
+
+          <a href="#home" className="footer__top">
+            Back to top ↑
+          </a>
         </div>
       </footer>
     </>
